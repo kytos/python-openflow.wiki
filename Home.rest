@@ -8,7 +8,10 @@ An invalid message must raise an exception covered by an unit test.
 
 How to determine which messages needs raw files ?
 
+ - We need to choose messages that covers all basic types (UBInt*, Char, BinaryData, HardwareAddresses, Lists)
+ - 
 One test to check binary pack order;
+
 
 Basic Tests
 ===========
@@ -19,8 +22,9 @@ Basic Tests
     * Validate all reimplemented pack() (to make sure that all specific cases are covered. Ex: When body changes according to the type (ErrorMsg Class));
   * unpack test:
     * Can be tested unpacking a known raw file and checking the values of the object;
-
+    * Validate all reimplemented unpack() (to make sure that all specific cases are covered. Ex: When body changes according to the type (ErrorMsg Class));
   * OpenFlow Spec attribute restrictions compliance;
+  
 
   
 Solution
