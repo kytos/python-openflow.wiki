@@ -1,4 +1,4 @@
-Note: all the (draft) code is available at The code (draft) is available at https://transfer.sh/18uUn/version-inheritance.tar.gz.
+Note: all the (draft) code is available at The code (draft) is available at https://transfer.sh/ac8jc/version-inheritance.tar.gz.
 
 Problem Description
 ===================
@@ -263,7 +263,7 @@ Difference between the problematic code and the solution (_example/v1/myclass.py
 > MyEnum = pyof_import('myenum', 'MyEnum')
 ```
 
-`pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_. So far, its code is (part of _examples/version_manager.py_):
+`pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_. So far, its code is (part of _example/version_manager.py_):
 ```python
 def pyof_import(name, *fromlist):
     """Use instead of Python's import as follows.
