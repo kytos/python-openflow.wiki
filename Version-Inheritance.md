@@ -1,3 +1,5 @@
+Note: all the (draft) code is available at The code (draft) is available at https://transfer.sh/18uUn/version-inheritance.tar.gz.
+
 Problem Description
 ===================
 
@@ -261,5 +263,3 @@ Difference between the problematic code and the solution (_example/v1/myclass.py
 ```
 
 `pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_.
-
-The code (draft) is available at https://transfer.sh/18uUn/version-inheritance.tar.gz
