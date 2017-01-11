@@ -343,26 +343,31 @@ File _v1.py_
 ```python
 import pprint
 from example.v1.messages import MessageA
+from example.v1.structs import StructA, StructB
 
-print('MessageA ordered:')
-pprint.pprint(MessageA.__ordered__)
-for attribute in MessageA.__ordered__:
-    if '__ordered__' in attribute:
-        print('{} ordered:'.format(attribute.__name__))
-        pprint.pprint(attribute.__ordered__)
+for cls in (MessageA, StructA, StructB):
+    print('{} ordered:'.format(cls.__name__))
+    pprint.pprint(cls.__ordered__)
+    for attribute in cls.__ordered__:
+        if '__ordered__' in attribute:
+            print('{} ordered:'.format(attribute.__name__))
+            pprint.pprint(attribute.__ordered__)
+
 ```
 
 File _v2.py_
 ```python
 import pprint
 from example.v2.messages import MessageA
+from example.v2.structs import StructA, StructB
 
-print('MessageA ordered:')
-pprint.pprint(MessageA.__ordered__)
-for attribute in MessageA.__ordered__:
-    if '__ordered__' in attribute:
-        print('{} ordered:'.format(attribute.__name__))
-        pprint.pprint(attribute.__ordered__)
+for cls in (MessageA, StructA, StructB):
+    print('{} ordered:'.format(cls.__name__))
+    pprint.pprint(cls.__ordered__)
+    for attribute in cls.__ordered__:
+        if '__ordered__' in attribute:
+            print('{} ordered:'.format(attribute.__name__))
+            pprint.pprint(attribute.__ordered__)
 ```
 
 Output of _v1.py_ (run in the same folder)
