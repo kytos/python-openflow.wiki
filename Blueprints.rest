@@ -1,3 +1,4 @@
 Here we have the Blueprints of ``python-openflow`` library.
 
+- [[Version-inheritance]]
 - [[Tests|Blueprints/Tests]]
