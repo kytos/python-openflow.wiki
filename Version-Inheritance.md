@@ -117,6 +117,7 @@ We can notice the following problems:
 Other problems that don't happen in the example:
 
 1. If a class is not changed at all, we must create a file in _v2_ so the user can import from `example.v2`.
+2. [[Issue 157 | https://github.com/kytos/python-openflow/issues/157]]: currently, OF version is hard coded, so it will be _v0x01_ when extended by _v0x01_ (and not overridden)
 
 Solution
 ========
@@ -182,7 +183,7 @@ class MyClass(MyClassV1):
     __ordered__ = update_version(MyClassV1)
 ```
 
-Changes in the _MetaStruct_ class (_pyof/foundation/base.py_)
+Changes in the _MetaStruct_ class of _pyof/foundation/base.py_. Basically, we add one if clause.
 ```diff
 diff --git a/pyof/foundation/base.py b/pyof/foundation/base.py
 index af23dbe..601c94a 100644
@@ -263,3 +264,8 @@ Difference between the problematic code and the solution (_example/v1/myclass.py
 ```
 
 `pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_.
+
+Issue 157
+---------
+
+In [[Issue 157 | https://github.com/kytos/python-openflow/issues/157]], the OF version can be dynamically added to the _Header_ by using, for example, `get_of_version()` (not implemented yet, but straightforward).
