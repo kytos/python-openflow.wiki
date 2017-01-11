@@ -263,7 +263,34 @@ Difference between the problematic code and the solution (_example/v1/myclass.py
 > MyEnum = pyof_import('myenum', 'MyEnum')
 ```
 
-`pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_.
+`pyof_import` can be extended to import, for example, from _v1_ if there is no such file in _v2_. So far, its code is (part of _examples/version_manager.py_):
+```python
+def pyof_import(name, *fromlist):
+    """Use instead of Python's import as follows.
+
+    First, set OF version. Example:
+    set_of_version(OF_VERSION.v0x02)
+
+    Then, instead of
+    `import pyof.v0x02.a.b`
+    use
+    `b = pyof_import('a.b')`
+
+    `from pyof.v0x02.a import Class1, Class2`
+    becomes
+    `Class1, Class2 = pyof_import('a', 'Class1', 'Class2')`
+    """
+    if Config.OF_VERSION is None:
+        raise Exception('Set OF version with set_of_version(OF_VERSION.*).')
+    version_name = 'example.{}.{}'.format(Config.OF_VERSION.value, name)
+    mod = import_module(version_name)
+    if not fromlist:
+        return mod
+    elif len(fromlist) == 1:
+        return getattr(mod, fromlist[0])
+    else:
+        return [getattr(mod, f) for f in fromlist]
+```
 
 Issue 157
 ---------
