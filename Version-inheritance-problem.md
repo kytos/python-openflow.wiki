@@ -1,5 +1,3 @@
-Note: all the (draft) code is available at The code (draft) is available at https://transfer.sh/ac8jc/version-inheritance.tar.gz.
-
 Problem Description
 ===================
 
